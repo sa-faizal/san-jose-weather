@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>San José — Weather</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @font-face {
+            font-family: 'AMD';
+            src: local('Georgia'), local('serif');
+        }
+
+        body {
+            font-family: -apple-system-ui-font, system-ui, -apple-system, Georgia, serif;
+            background: linear-gradient(180deg, #1a1a1a 0%, #2a2a2a 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #f5f5f5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            text-align: center;
+            padding: 60px 80px;
+            max-width: 480px;
+        }
+
+        .amd-badge {
+            font-family: 'AMD Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #888;
+            margin-bottom: 8px;
+            -webkit-font-smoothing: subpixel-antialiased;
+        }
+
+        .location {
+            font-size: 48px;
+            font-weight: 300;
+            letter-spacing: -1px;
+            margin: 0 0 20px 0;
+            opacity: 0;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .weather-main {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 0 30px 0;
+            opacity: 0;
+            animation: fadeIn 0.8s ease 0.2s forwards;
+        }
+
+        .condition {
+            font-size: 72px;
+            margin-right: 10px;
+            line-height: 1;
+        }
+
+        .temp {
+            font-size: 72px;
+            font-weight: 100;
+            letter-spacing: -2px;
+        }
+
+        .temp-unit {
+            font-size: 28px;
+            position: relative;
+            top: -28px;
+        }
+
+        .details {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 280px;
+            margin-top: 40px;
+            opacity: 0;
+            animation: fadeIn 0.8s ease 0.4s forwards;
+        }
+
+        .detail {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .detail-value {
+            font-size: 13px;
+            font-weight: 300;
+            color: #999;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-label {
+            font-size: 10px;
+            color: #555;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .line {
+            width: 40px;
+            height: 1px;
+            background: #444;
+            margin: 50px 0 30px 0;
+            opacity: 0;
+            animation: scaleX 0.6s ease 0.5s forwards;
+            transform-origin: center;
+            transform: scaleX(0);
+        }
+
+        .tagline {
+            font-size: 10px;
+            color: #555;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeIn 0.8s ease 0.7s forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scaleX {
+            from { transform: scaleX(0); }
+            to { transform: scaleX(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="amd-badge">━━━ AMD �━━</div>
+        <h1 class="location">San José</h1>
+        <div class="weather-main">
+            <span class="condition">🌦</span>
+            <span class="temp">82<span class="temp-unit">°</span></span>
+        </div>
+        <div class="line"></div>
+        <div class="details">
+            <div class="detail">
+                <div class="detail-value">83°F</div>
+                <div class="detail-label">Feels Like</div>
+            </div>
+            <div class="detail">
+                <div class="detail-value">3mph</div>
+                <div class="detail-label">Wind</div>
+            </div>
+            <div class="detail">
+                <div class="detail-value">47%</div>
+                <div class="detail-label">Humidity</div>
+            </div>
+        </div>
+        <div style="margin-top: 40px; opacity: 0; animation: fadeIn 0.8s ease 0.9s forwards;">
+            <div class="tagline">━━━━━━━━━━━━━━━━━</div>
+            <div class="tagline" style="margin-top: 6px; color: #444;">POWERED BY WTTR.IN</div>
+        </div>
+    </div>
+</body>
+</html>
